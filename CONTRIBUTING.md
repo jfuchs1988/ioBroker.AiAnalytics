@@ -4,20 +4,23 @@ Kurzreferenz, wie an `ioBroker.ai-analytics` gearbeitet wird. Details/Begründun
 
 ## Branching- und Release-Modell
 
-- Der aktuelle Integrationsbranch heißt in diesem Repository `master` und ist damit der operative „Main“-Branch. Ältere Hinweise auf `develop` oder `main` sind historischer Kontext.
-- Für jedes Feature wird ein eigener `feature/<kurzbeschreibung>`-Branch, für jeden Bugfix ein eigener `fix/<kurzbeschreibung>`-Branch vom aktuellen `master` angelegt.
+- Der Standard- und Integrationsbranch heißt in diesem Repository `main`. Ältere Hinweise auf `develop` oder `master` sind historischer Kontext.
+- Für jedes Feature wird ein eigener `feature/<kurzbeschreibung>`-Branch, für jeden Bugfix ein eigener `fix/<kurzbeschreibung>`-Branch vom aktuellen `main` angelegt.
 - Die Lösung wird auf dem Task-Branch umgesetzt. Wenn Commits beauftragt sind,
   werden sie in sinnvolle, thematisch geschlossene Zwischenstände geteilt.
 - Nach erfolgreicher Verifikation wird nur auf ausdrücklichen Auftrag committed,
   gepusht oder veröffentlicht.
-- Jeder Merge nach `master` läuft über einen Pull Request: Branch erstellen,
+- Jeder Merge nach `main` läuft über einen Pull Request: Branch erstellen,
   Änderung committen, Pull Request eröffnen, Pull Request mergen. Kein
-  direkter Push oder Merge nach `master`.
-- Auf jeden gemergten Pull Request nach `master` folgt immer ein Release —
+  direkter Push oder Merge nach `main`.
+- Auf jeden gemergten Pull Request nach `main` folgt immer ein Release —
   das steht fest und ist kein separater Auftrag. Releases werden manuell
   erstellt; ein Release-Task aktualisiert Version, `CHANGELOG.md` und
   `io-package.json`, baut das Paket lokal und erstellt danach Tag und
   GitHub-Release.
+
+Die ausdrücklich beauftragte reine Metadatenmigration von `master` nach `main`
+ist davon ausgenommen: kein Versionsbump, Tag, Paket-Release oder Deployment.
 
 ## Wann Spec / Plan / ADR nötig sind
 
@@ -71,8 +74,8 @@ Bei jeder Änderung, die eines der folgenden betrifft, wird die entsprechende Do
    Veröffentlichung committen.
 5. `npm test`, Build und bei UI-Änderungen die Live-Abnahme durchführen.
 6. Auf ausdrücklichen Auftrag Branch pushen, Pull Request eröffnen, Pull
-   Request nach `master` mergen und Branch löschen.
-7. Direkt im Anschluss an jeden Merge nach `master`: Version/Changelog/
+   Request nach `main` mergen und Branch löschen.
+7. Direkt im Anschluss an jeden Merge nach `main`: Version/Changelog/
    `io-package.json` aktualisieren, Paket prüfen, `npm run test:e2e` einmal
    manuell ausführen (echter js-controller-Test, siehe
    `docs/agents/testing.md`), Tag pushen und GitHub-Release manuell

@@ -112,6 +112,9 @@ unterstützt werden. Siehe [LICENSE](LICENSE), die
 
 ## Entwicklung
 
+Der Standard- und Integrationsbranch heißt `main`. Änderungen erfolgen über
+Pull Requests gemäß [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```bash
 npm install
 npm test

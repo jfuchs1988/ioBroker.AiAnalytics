@@ -7,7 +7,6 @@ iobroker-access-key.txt
 test-output.txt
 dist/
 
-# AI coding agent instructions: kept locally, not published to the repo
-AGENTS.md
+# Private AI coding agent configuration stays local; generic AGENTS.md is shared
 CLAUDE.md
 .claude/

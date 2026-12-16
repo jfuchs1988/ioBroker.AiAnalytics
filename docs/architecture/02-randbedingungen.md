@@ -19,7 +19,7 @@
 
 - Entwicklung erfolgt über einen Spec → Plan → TDD-Implementierung → Review-Workflow, dokumentiert in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 - Git-Branching: Für jeden Task wird ein eigener Branch angelegt. Commit, Push,
-  Merge nach `master` und Veröffentlichung erfolgen nur auf ausdrücklichen
+  Merge nach `main` und Veröffentlichung erfolgen nur auf ausdrücklichen
   Auftrag; die ältere develop-first-Formulierung in
   [ADR-0016](../adr/0016-git-branching-modell.md) ist historischer Kontext.
 - GitHub-Repository `jfuchs1988/ioBroker.ai-analytics` mit MIT-lizenziertem

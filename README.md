@@ -109,6 +109,9 @@ See [LICENSE](LICENSE), the [license overview](LICENSES/README.md), and the
 
 ## Development
 
+The default and integration branch is `main`. Submit changes through pull
+requests as described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```bash
 npm install
 npm test
