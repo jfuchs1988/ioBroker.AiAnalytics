@@ -6,18 +6,21 @@
 
 1. `WORKLOG.md`, Branch, Status, Diff und letzte Commits prüfen.
 2. Relevante Fachdateien, Spec, Plan, ADR und Risiken laden.
-3. Task-Branch von aktuellem `master` erstellen.
+3. Task-Branch von aktuellem `main` erstellen.
 4. Bei Features oder Verhalten zuerst Spec und Plan, bei Architektur zusätzlich
    eine ADR schreiben.
 5. Änderung testgetrieben umsetzen und Dokumentation synchron halten.
 6. Status, Diff und Log prüfen; Tests, Lint und erforderlichen Build ausführen.
 7. Nur auf ausdrücklichen Auftrag committen oder veröffentlichen.
-8. Jeder Merge nach `master` läuft über einen Pull Request: Branch pushen,
+8. Jeder Merge nach `main` läuft über einen Pull Request: Branch pushen,
    Pull Request eröffnen, Pull Request mergen. Kein direkter Push/Merge nach
-   `master`.
+   `main`.
 9. Auf jeden gemergten Pull Request folgt immer ein Release (Version,
    `CHANGELOG.md`, `io-package.json`, Paketbau, Tag, GitHub-Release) — das
    ist kein separater Auftrag.
+
+Die ausdrücklich beauftragte reine Branch-Metadatenmigration ist vom
+Release-Schritt ausgenommen; keine Tags, Paket-Releases oder Deployments.
 
 ## Dokumentationsquellen
 
@@ -40,9 +43,10 @@ duplizieren.
 - Admin-Quellen unter `src-admin/` sind nicht Teil des Releasepakets; das
   gebaute Bundle unter `admin/` muss aktuell sein.
 - `.github/workflows/test.yml` (Lint/Test/Admin-Build) und `codeql.yml`
-  (Security-Scan) laufen automatisch bei Push/PR auf `master`
+  (Security-Scan) laufen automatisch bei Push/PR auf `main`
   (siehe [Backlog-Punkt 5](../adr/backlog.md)). Der Release selbst bleibt ein
   manueller Schritt direkt nach jedem gemergten Pull Request, kein separater
   Auftrag nötig.
-- `AGENTS.md` und `CLAUDE.md` bleiben lokal und sind über `.gitignore` sowie
-  `.npmignore` von Repository und Paket ausgeschlossen.
+- Die generische `AGENTS.md` wird im Repository geteilt, bleibt aber über
+  `.npmignore` vom Paket ausgeschlossen. Private `CLAUDE.md`- und `.claude/`-
+  Konfiguration bleibt zusätzlich über `.gitignore` lokal.

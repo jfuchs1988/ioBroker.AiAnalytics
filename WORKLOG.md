@@ -6,6 +6,17 @@ Kurzer Übergabestand für die nächste Sitzung. Abgeschlossene Historie steht i
 
 ## WIP
 
+- **Branch-Metadatenmigration — `chore/main-migration`:** GitHub-Branch und
+  lokaler Integrationsbranch auf `main` umbenannt; Ausgangscommit unverändert.
+  Aktuelle Dokumentation, CI-Selektoren und öffentliche generische Agent-Regeln
+  werden im eigenen PR aktualisiert. Keine Produkt-Releases oder Deployments.
+  Diff-/Scope-Prüfung, 536 Unit-Tests, Lint und Release-Metadatenprüfung grün.
+  Admin-Testlauf: acht Fork-Worker-Starttimeouts vor Testausführung, keine
+  Admin-Tests ausgeführt. Wiederholung mit einem Worker noch ohne Ergebnis.
+  Der Nutzer hat den Metadaten-PR-Merge trotz dieser dokumentierten
+  Umgebungsbeschränkung ausdrücklich freigegeben. Kein Schutz wird umgangen.
+  TODO: PR-Merge, Synchronisierung und sichere Worktree-Entfernung prüfen.
+
 - **Release `0.1.17` — Branch `release/0.1.17`:** UI-Wissensbereich aus PR #70
   ist gemergt. Versionsdateien/Changelog aktualisiert; der neue
   `common.news`-Eintrag ist in allen ioBroker-Sprachen übersetzt.
